@@ -4,7 +4,7 @@
 
 ## Быстрый старт для Codex Cloud и Dot
 
-Открыть приватный репозиторий `fishacot/atlas`, ветку `main`. В корне нужен Node.js 24 с SQLite и FTS5. У проекта нет внешних npm-зависимостей. Выполнить в терминале среды:
+Открыть публичный репозиторий [fishacot/atlas](https://github.com/fishacot/atlas), ветку `main`. В корне нужен Node.js 24 с SQLite и FTS5. У проекта нет внешних npm-зависимостей. Команды для терминала среды
 
 ```sh
 node --version
@@ -15,7 +15,7 @@ npm run demo -- --until 6 --ask "Где встречаемся и до како�
 
 Пример поручения для Dot
 
-> Открой через Codex Cloud приватный репозиторий fishacot/atlas. Прочти AGENTS.md и README.md. Запусти npm run status и npm test. Назови коммит, число прошедших тестов и результат для обоих посетителей после p06. Пока ничего не меняй.
+> Открой через Codex Cloud https://github.com/fishacot/atlas, ветку main. Прочти AGENTS.md и README.md. Запусти npm run status и npm test. Назови коммит, число прошедших тестов и результат для обоих посетителей после p06. Пока ничего не меняй.
 
 ## Состояние первой версии
 
