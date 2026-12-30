@@ -1,5 +1,6 @@
 import {model,ollama} from './extract.mjs'
 import {search} from './search.mjs'
+import {sessions} from './resolve.mjs'
 
 const tool={type:'function',function:{name:'search_posts',description:'Найти сообщения по словам из афиши. Для поиска укажи название события и место.',
   parameters:{type:'object',properties:{query:{type:'string'}},required:['query'],additionalProperties:false}}}
@@ -28,8 +29,10 @@ export async function askDeadline(store,post,{call=ollama,semantic=false}={}) {
   }
   const rows=store.rows()
   const anchor=rows.find(r=>r.post.id===post.id)
-  const matches=r=>r.post.source===post.source && r.fact.date===anchor?.fact.date &&
-    r.fact.start===anchor?.fact.start && r.fact.deadline && !r.post.repost_of
+  const group=sessions(rows).find(g=>g.items.some(i=>i.post.id===anchor?.post.id))
+  const event=group?.event
+  const matches=r=>event && !event.conflict && !event.cancelled &&
+    r.post.id===event.deadlineRef && r.fact.deadline && !r.post.repost_of
   let evidence=rows.findLast(r=>matches(r)&&trace.some(t=>t.ids.includes(r.post.id)))
   if (!evidence) {
     const found=rows.filter(matches)

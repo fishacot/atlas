@@ -12,8 +12,10 @@ export class Worker {
     this.queue=Promise.resolve()
   }
   state(rows=this.store.rows()) {
-    const state=resolve(rows,this.context)
-    return {...state,plans:routes(state,this.context)}
+    const {plansBySession,...state}=resolve(rows,this.context)
+    const plans=plansBySession.flatMap(g=>routes({event:g.event,restrictions:state.restrictions},
+      {...this.context,plans:g.plans}))
+    return {...state,plans}
   }
   accept(post,now=post.day+'T'+post.time) {
     const next=this.queue.then(()=>this.process({...post,version:post.version??1},now))
@@ -36,7 +38,7 @@ export class Worker {
       r.post.source===post.source && norm(r.post.text)===norm(post.text))
     if (same && !post.repost_of && !old) post.repost_of=same.post.id
     const ai=this.reader ? await this.reader(post,this.context):null
-    const fact=reconcile(post,ai)
+    const fact=reconcile(post,ai,this.context.events)
     // Без успешного разбора исправление не должно снимать действующие ограничения.
     const prior=rows.find(r=>r.post.id===post.id)
     if (prior && (ai?.review || ['review','ignore','rumor','copy'].includes(fact.action))) {

@@ -4,7 +4,9 @@
   "type": "commonjs",
   "engines": { "node": ">=24" },
   "scripts": {
-    "test": "node --test atlas-core/core.test.mjs city-evidence/test.mjs city-lab/test.cjs",
+    "test": "node --test atlas-core/core.test.mjs atlas-core/catalog.test.mjs city-evidence/test.mjs city-lab/test.cjs",
+    "evaluate": "node atlas-core/evaluate.mjs",
+    "events": "node atlas-core/cli.mjs --file research/atlas-events.json",
     "demo": "node atlas-core/cli.mjs",
     "status": "node atlas-core/status.mjs"
   }

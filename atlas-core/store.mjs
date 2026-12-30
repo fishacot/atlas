@@ -24,6 +24,7 @@ export class Store {
     `)
   }
   initialize(context,mode) {
+    this.context=context
     const spec=JSON.stringify({context,mode})
     const old=this.db.prepare("SELECT value FROM settings WHERE key='scenario'").get()
     if (old && old.value!==spec) throw Error('Для другого сценария или режима выберите отдельный файл базы')
