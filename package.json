@@ -1,0 +1,11 @@
+{
+  "name": "atlas-city-agent",
+  "private": true,
+  "type": "commonjs",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "node --test atlas-core/core.test.mjs city-evidence/test.mjs city-lab/test.cjs",
+    "demo": "node atlas-core/cli.mjs",
+    "status": "node atlas-core/status.mjs"
+  }
+}
